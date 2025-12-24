@@ -10,6 +10,7 @@ type Protocol interface {
 	TableView(source string, seq int64, path string, view TableView) error
 	NodePut(source string, seq int64, path, key, parent, label string) error
 	NodeDel(source string, seq int64, path, key string) error
+	Flush() error
 }
 
 // PutOptions controls layout hints for put events.

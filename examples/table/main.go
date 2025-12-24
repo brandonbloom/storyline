@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"math/rand"
-	"os"
 	"time"
 
 	"github.com/brandonbloom/storyline"
@@ -11,7 +10,8 @@ import (
 
 func main() {
 	rand.Seed(time.Now().UnixNano())
-	enc := storyline.NewEncoder(os.Stdout)
+	out := storyline.Out()
+	defer out.Flush()
 	seq := int64(1)
 
 	view := storyline.TableView{
@@ -21,8 +21,8 @@ func main() {
 		Fmt:    map[string]string{"ms": "duration"},
 		Header: "Slowest tests",
 	}
-	_ = enc.TableView("runner", seq, "rank.tests", view)
-	_ = enc.Flush()
+	_ = out.TableView("runner", seq, "rank.tests", view)
+	_ = out.Flush()
 	seq++
 
 	tests := []string{"Login", "Checkout", "Search", "Sync", "Billing"}
@@ -33,8 +33,8 @@ func main() {
 			"name": storyline.V(test),
 			"ms":   storyline.V(fmt.Sprintf("%d", ms)),
 		}
-		_ = enc.TablePut("runner", seq, "rank.tests", fmt.Sprintf("%s-%d", test, i), fields)
-		_ = enc.Flush()
+		_ = out.TablePut("runner", seq, "rank.tests", fmt.Sprintf("%s-%d", test, i), fields)
+		_ = out.Flush()
 		seq++
 		time.Sleep(200 * time.Millisecond)
 	}

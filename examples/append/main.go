@@ -1,14 +1,14 @@
 package main
 
 import (
-	"os"
 	"time"
 
 	"github.com/brandonbloom/storyline"
 )
 
 func main() {
-	enc := storyline.NewEncoder(os.Stdout)
+	out := storyline.Out()
+	defer out.Flush()
 	seq := int64(1)
 
 	lines := []struct {
@@ -22,8 +22,8 @@ func main() {
 	}
 
 	for _, line := range lines {
-		_ = enc.Append("app", seq, map[string]storyline.Value{"level": storyline.V(line.level)}, line.text)
-		_ = enc.Flush()
+		_ = out.Append("app", seq, map[string]storyline.Value{"level": storyline.V(line.level)}, line.text)
+		_ = out.Flush()
 		seq++
 		time.Sleep(300 * time.Millisecond)
 	}

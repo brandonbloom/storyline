@@ -10,9 +10,9 @@ The library exposes an Encoder, Decoder, and a TTY Renderer that all speak the
 Storyline protocol.
 
 ```go
-enc := storyline.NewEncoder(os.Stdout)
-_ = enc.Append("app", 1, map[string]storyline.Value{"level": storyline.V("info")}, "hello")
-_ = enc.Flush()
+out := storyline.Out()
+defer out.Flush()
+_ = out.Append("app", 1, map[string]storyline.Value{"level": storyline.V("info")}, "hello")
 ```
 
 To render a stream of Storyline events:

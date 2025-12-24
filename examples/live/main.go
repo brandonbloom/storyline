@@ -2,27 +2,27 @@ package main
 
 import (
 	"fmt"
-	"os"
 	"time"
 
 	"github.com/brandonbloom/storyline"
 )
 
 func main() {
-	enc := storyline.NewEncoder(os.Stdout)
+	out := storyline.Out()
+	defer out.Flush()
 	seq := int64(1)
 
 	for i := 0; i <= 40; i++ {
 		bar := progressBar(i, 40)
 		text := fmt.Sprintf("%s %d/40", bar, i)
-		_ = enc.Put("worker", seq, "build.progress", storyline.PutOptions{Layout: "flow", Wrap: "off"}, text)
-		_ = enc.Flush()
+		_ = out.Put("worker", seq, "build.progress", storyline.PutOptions{Layout: "flow", Wrap: "off"}, text)
+		_ = out.Flush()
 		seq++
 		time.Sleep(120 * time.Millisecond)
 	}
 
-	_ = enc.Del("worker", seq, "build.progress")
-	_ = enc.Flush()
+	_ = out.Del("worker", seq, "build.progress")
+	_ = out.Flush()
 }
 
 func progressBar(done, total int) string {
