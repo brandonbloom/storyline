@@ -26,14 +26,14 @@ func main() {
 	seq++
 
 	tests := []string{"Login", "Checkout", "Search", "Sync", "Billing"}
-	for i := 0; i < 8; i++ {
+	for i := 0; i < 12; i++ {
 		test := tests[i%len(tests)]
 		ms := 80 + rand.Intn(120)
 		fields := map[string]storyline.Value{
 			"name": storyline.V(test),
 			"ms":   storyline.V(fmt.Sprintf("%d", ms)),
 		}
-		_ = out.TablePut("runner", seq, "rank.tests", fmt.Sprintf("%s-%d", test, i), fields)
+		_ = out.TablePut("runner", seq, "rank.tests", test, fields)
 		_ = out.Flush()
 		seq++
 		time.Sleep(200 * time.Millisecond)
