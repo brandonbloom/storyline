@@ -4,6 +4,11 @@ to plain logs.  A Storyline renderer can present live tables, trees, and
 progress views while preserving a sensible append-only log for non-interactive
 use.
 
+## Status
+
+This project is an experiment. The API and implementation are unstable and may
+change without notice.
+
 ## Go usage
 
 The library exposes an Encoder, Decoder, and a TTY Renderer that all speak the
